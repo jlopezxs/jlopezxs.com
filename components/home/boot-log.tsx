@@ -57,7 +57,7 @@ export function BootLog({ onComplete }: { onComplete?: () => void }) {
 
   return (
     <div
-      className="absolute inset-0 z-20 flex items-center justify-center bg-background/95 p-6 font-mono text-[13px] motion-reduce:hidden"
+      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-background/95 p-6 font-mono text-[13px] motion-reduce:hidden"
       aria-live="polite"
       aria-busy={lineIndex < BOOT_LINES.length}
     >

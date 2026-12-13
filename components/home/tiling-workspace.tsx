@@ -99,7 +99,7 @@ export const TilingWorkspace = React.forwardRef<
   return (
     <div
       className={cn(
-        "grid min-h-[min(70vh,720px)] gap-2",
+        "grid gap-2 max-md:min-h-0 md:min-h-[min(70vh,720px)]",
         openRole
           ? "grid-cols-1 md:grid-cols-2 md:grid-rows-1"
           : "grid-cols-1",
@@ -109,6 +109,7 @@ export const TilingWorkspace = React.forwardRef<
       <TileWindow
         title="~/profile"
         focused={!openRole}
+        bodyScrollable={false}
         className={cn(
           openRole ? "min-h-[40vh] md:min-h-0" : "min-h-0",
           openRole && "max-md:max-h-[28vh] max-md:opacity-80",
@@ -185,7 +186,7 @@ export const TilingWorkspace = React.forwardRef<
           onDismiss={closeDetail}
           id="experience-detail-tile"
           className={cn(
-            "max-md:fixed max-md:inset-x-3 max-md:top-[calc(var(--header-offset,3.5rem)+0.5rem)] max-md:bottom-[calc(var(--footer-nav-offset,4rem)+0.5rem)] max-md:z-30 max-md:min-h-0",
+            "max-md:fixed max-md:inset-x-3 max-md:top-[calc(var(--header-offset,3.5rem)+0.5rem)] max-md:bottom-[calc(3.25rem+env(safe-area-inset-bottom,0px))] max-md:z-30 max-md:min-h-0",
             !reducedMotion &&
               "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-4 motion-safe:duration-300",
           )}

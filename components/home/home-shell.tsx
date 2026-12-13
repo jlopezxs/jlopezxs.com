@@ -21,14 +21,15 @@ export function HomeShell({ roles }: { roles: ExperienceRole[] }) {
   const [booted, setBooted] = React.useState(false)
 
   return (
-    <div className="home-os-shell relative z-[1] min-h-[calc(100svh-10rem)] font-mono">
+    <div className="home-os-shell relative z-[1] min-h-[calc(100svh-10rem)] touch-pan-y font-mono">
       <BootLog onComplete={() => setBooted(true)} />
 
       <div
         className={cn(
-          "relative mx-auto w-full max-w-[1100px] px-3 pb-24 pt-2 sm:px-6",
-          !booted && "motion-safe:opacity-0",
-          booted && "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200",
+          "relative mx-auto w-full max-w-[1100px] px-3 pt-2 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] sm:px-6",
+          !booted && "opacity-100 motion-safe:opacity-0",
+          booted &&
+            "motion-safe:transition-opacity motion-safe:duration-200 motion-safe:opacity-100",
         )}
       >
         <SysHeader />
@@ -46,26 +47,29 @@ export function HomeShell({ roles }: { roles: ExperienceRole[] }) {
             workspaceRef.current?.scrollToExperience()
           }
         />
-
-        <nav
-          aria-label="Module navigation"
-          className="fixed inset-x-0 bottom-[var(--home-footer-clearance,7.5rem)] z-10 border-t border-border bg-background/90 px-3 py-2 font-mono text-[11px] backdrop-blur-md sm:px-6"
-        >
-          <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-2 sm:justify-between">
-            <ol className="flex flex-wrap items-center gap-1">
-              <NavItem href="/" active={pathname === "/"}>
-                01._HOME
-              </NavItem>
-              <NavItem href="/blog" active={pathname.startsWith("/blog")}>
-                02._BLOG
-              </NavItem>
-            </ol>
-            <p className="hidden text-[10px] tracking-[0.12em] text-muted-foreground uppercase sm:block">
-              Cmd+K console · Esc closes tile
-            </p>
-          </div>
-        </nav>
       </div>
+
+      <nav
+        aria-label="Module navigation"
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-3 py-2 font-mono text-[11px] backdrop-blur-md sm:px-6",
+          "pb-[max(0.5rem,env(safe-area-inset-bottom,0px))]",
+        )}
+      >
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-2 sm:justify-between">
+          <ol className="flex flex-wrap items-center gap-1">
+            <NavItem href="/" active={pathname === "/"}>
+              01._HOME
+            </NavItem>
+            <NavItem href="/blog" active={pathname.startsWith("/blog")}>
+              02._BLOG
+            </NavItem>
+          </ol>
+          <p className="hidden text-[10px] tracking-[0.12em] text-muted-foreground uppercase sm:block">
+            Cmd+K console · Esc closes tile
+          </p>
+        </div>
+      </nav>
     </div>
   )
 }

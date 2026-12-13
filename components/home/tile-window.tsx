@@ -20,6 +20,8 @@ type TileWindowProps = {
   "aria-labelledby"?: string
   dialogRef?: React.RefObject<HTMLDivElement | null>
   id?: string
+  /** When false, content participates in page scroll (profile tile). */
+  bodyScrollable?: boolean
 }
 
 const DISMISS_THRESHOLD_PX = 96
@@ -38,7 +40,9 @@ export function TileWindow({
   "aria-labelledby": ariaLabelledby,
   dialogRef,
   id,
+  bodyScrollable,
 }: TileWindowProps) {
+  const scrollableBody = bodyScrollable ?? dismissible
   const reducedMotion = useReducedMotion()
   const titleId = React.useId()
   const dragRef = React.useRef({ pointerId: -1, startX: 0, startY: 0, dx: 0, dy: 0 })
@@ -150,18 +154,25 @@ export function TileWindow({
       </div>
       <div
         className={cn(
-          "min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3 font-mono text-[13px] leading-relaxed",
+          "touch-pan-y px-3 py-3 font-mono text-[13px] leading-relaxed",
+          scrollableBody
+            ? "min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            : "overflow-visible",
           bodyClassName,
         )}
-        onWheel={(event) => {
-          if (!dismissible || event.deltaY >= 0) {
-            return
-          }
-          const node = event.currentTarget
-          if (node.scrollTop <= 0 && event.deltaY < -48) {
-            handleClose()
-          }
-        }}
+        onWheel={
+          scrollableBody && dismissible
+            ? (event) => {
+                if (event.deltaY >= 0) {
+                  return
+                }
+                const node = event.currentTarget
+                if (node.scrollTop <= 0 && event.deltaY < -48) {
+                  handleClose()
+                }
+              }
+            : undefined
+        }
       >
         {children}
       </div>
