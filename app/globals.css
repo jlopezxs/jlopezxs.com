@@ -140,3 +140,63 @@
 .dark .footer-wordmark {
   -webkit-text-stroke: 1px oklch(0.92 0.01 220 / 0.14);
 }
+
+.home-os-shell {
+  --home-footer-clearance: 7.5rem;
+}
+
+.home-os-shell::before,
+.home-os-shell::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-os-shell::before {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0 0 0 / 0.04) 2px,
+    oklch(0 0 0 / 0.04) 3px
+  );
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+.dark .home-os-shell::before {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0 0 0 / 0.12) 2px,
+    oklch(0 0 0 / 0.12) 3px
+  );
+  mix-blend-mode: normal;
+  opacity: 0.25;
+}
+
+.home-os-shell::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    oklch(0 0 0 / 0.08) 100%
+  );
+}
+
+.dark .home-os-shell::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    oklch(0 0 0 / 0.45) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-os-shell::before,
+  .home-os-shell::after {
+    opacity: 0.12;
+  }
+}
