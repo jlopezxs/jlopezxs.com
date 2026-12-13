@@ -141,10 +141,6 @@
   -webkit-text-stroke: 1px oklch(0.92 0.01 220 / 0.14);
 }
 
-.home-os-shell {
-  --home-footer-clearance: 7.5rem;
-}
-
 .home-os-shell::before,
 .home-os-shell::after {
   content: "";
