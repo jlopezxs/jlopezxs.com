@@ -3,9 +3,9 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { MDXRemote } from "next-mdx-remote/rsc"
 
+import { TileWindow } from "@/components/home/tile-window"
 import { mdxComponents } from "@/components/mdx/mdx-components"
-import { ShaderBackdrop } from "@/components/shader/shader-backdrop"
-import { getAllPosts, getPostBySlug } from "@/lib/blog"
+import { getAllPosts, getPostBySlug, getReadingMinutesForSlug } from "@/lib/blog"
 import { site } from "@/lib/site"
 
 type PostPageProps = {
@@ -56,57 +56,69 @@ export default async function BlogPostPage({ params }: PostPageProps) {
   }
 
   const related = getAllPosts().filter((item) => item.slug !== post.slug)
+  const minutes = getReadingMinutesForSlug(slug)
 
   return (
-    <div className="relative">
-      <ShaderBackdrop className="opacity-70" />
-      <article className="relative mx-auto w-full max-w-2xl px-6 py-14 md:px-0 md:py-20">
-        <Link
-          href="/blog"
-          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          ← Blog
+    <TileWindow
+      title={`~/blog/${post.slug}.mdx`}
+      focused
+      bodyScrollable={false}
+    >
+      <p className="font-mono text-[12px]">
+        <Link href="/blog" className="cmd-link decoration-border">
+          ../blog
         </Link>
+      </p>
 
-        <header className="mt-10 border-b border-border/60 pb-10">
-          <p className="text-sm text-muted-foreground">
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+      <header className="mt-4 border-b border-border pb-4">
+        <p className="section-label">{`// article`}</p>
+        <h1 className="mt-3 font-sans text-2xl font-medium tracking-tight text-foreground md:text-3xl">
+          {post.title}
+        </h1>
+        <dl className="mt-3 grid gap-1 font-mono text-[12px] text-muted-foreground sm:grid-cols-2">
+          <div>
+            <dt className="inline">date: </dt>
+            <dd className="inline text-foreground">
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            </dd>
+          </div>
+          <div>
+            <dt className="inline">read: </dt>
+            <dd className="inline text-foreground">{minutes} min</dd>
+          </div>
+        </dl>
+        {post.draft ? (
+          <p className="mt-2 font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
+            Example / draft — not published for production readers
           </p>
-          <h1 className="mt-4 text-balance text-4xl font-medium tracking-tight md:text-5xl">
-            {post.title}
-          </h1>
-          {post.draft ? (
-            <p className="mt-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Example / draft — not published for production readers
-            </p>
-          ) : null}
-          <p className="mt-5 text-pretty text-lg leading-8 text-muted-foreground">
-            {post.description}
-          </p>
-        </header>
-
-        <div className="prose-like mt-12 max-w-none">
-          <MDXRemote source={post.content} components={mdxComponents} />
-        </div>
-
-        {related.length > 0 ? (
-          <footer className="mt-16 border-t border-border/60 pt-10">
-            <p className="text-sm font-medium">More writing</p>
-            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              {related.slice(0, 3).map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    href={`/blog/${item.slug}`}
-                    className="hover:text-foreground"
-                  >
-                    {item.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </footer>
         ) : null}
-      </article>
-    </div>
+        <p className="mt-3 font-sans text-[15px] leading-relaxed text-muted-foreground">
+          {post.description}
+        </p>
+      </header>
+
+      <div className="blog-prose mt-8">
+        <MDXRemote source={post.content} components={mdxComponents} />
+      </div>
+
+      {related.length > 0 ? (
+        <footer className="mt-12 border-t border-border pt-6">
+          <h2 className="section-label">{`// more writing`}</h2>
+          <ul className="mt-3 space-y-2 font-mono text-[13px]">
+            {related.slice(0, 3).map((item) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/blog/${item.slug}`}
+                  className="cmd-link decoration-border"
+                >
+                  {item.slug}.mdx
+                </Link>
+                <span className="text-muted-foreground"> — {item.title}</span>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      ) : null}
+    </TileWindow>
   )
 }

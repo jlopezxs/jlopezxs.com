@@ -12,7 +12,7 @@ export function SysHeader() {
           <Row
             label="STATUS"
             value="online"
-            valueClassName="text-chart-2"
+            valueClassName="text-command"
           />
           <Row label="SYS.NODE" value={site.domain} />
         </dl>

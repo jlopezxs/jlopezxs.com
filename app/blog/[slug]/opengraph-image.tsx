@@ -7,6 +7,8 @@ export const alt = "Blog post"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
+const COMMAND = "oklch(0.705 0.213 47.604)"
+
 type ImageProps = {
   params: Promise<{ slug: string }>
 }
@@ -35,20 +37,31 @@ export default async function PostOpenGraphImage({ params }: ImageProps) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 72,
-          background:
-            "linear-gradient(160deg, #0f1519 0%, #172027 48%, #101820 100%)",
-          color: "#eef3f6",
-          fontFamily: "Inter, system-ui, sans-serif",
+          padding: 64,
+          background: "#000000",
+          color: "#ffffff",
+          fontFamily: "ui-monospace, monospace",
         }}
       >
-        <p style={{ fontSize: 26, letterSpacing: "0.18em", opacity: 0.5 }}>
-          {site.domain.toUpperCase()} / BLOG
+        <p style={{ fontSize: 22, letterSpacing: "0.14em", color: "#888888" }}>
+          <span style={{ color: COMMAND }}>$</span>{" "}
+          <span style={{ color: COMMAND }}>cat</span>{" "}
+          <span style={{ color: "#ffffff" }}>
+            ~/blog/{slug}.mdx
+          </span>
         </p>
-        <div style={{ fontSize: 58, fontWeight: 500, lineHeight: 1.08, maxWidth: 980 }}>
+        <div
+          style={{
+            fontSize: 52,
+            fontWeight: 500,
+            lineHeight: 1.1,
+            maxWidth: 1000,
+            fontFamily: "Inter, system-ui, sans-serif",
+          }}
+        >
           {title}
         </div>
-        <p style={{ fontSize: 28, opacity: 0.62 }}>{dateLabel}</p>
+        <p style={{ fontSize: 24, color: "#a3a3a3" }}>{dateLabel}</p>
       </div>
     ),
     { ...size },

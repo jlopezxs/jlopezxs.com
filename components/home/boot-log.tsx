@@ -62,16 +62,16 @@ export function BootLog({ onComplete }: { onComplete?: () => void }) {
       aria-busy={lineIndex < BOOT_LINES.length}
     >
       <pre className="w-full max-w-md text-left leading-relaxed text-muted-foreground">
-        <span className="block text-chart-2">{`  ___  _ ____  ___  ____ __  __`}</span>
-        <span className="block text-chart-2">{` / _ \\| |  _ \\| _ \\|__  |  \\/  |`}</span>
-        <span className="block text-chart-2">{`| |_| | | |_) |  _/  / /| |\\/| |`}</span>
-        <span className="block mb-4 text-chart-2">{` \\___/|_|____/|_|   /_/ |_|  |_|`}</span>
+        <span className="block text-muted-foreground">{`  ___  _ ____  ___  ____ __  __`}</span>
+        <span className="block text-muted-foreground">{` / _ \\| |  _ \\| _ \\|__  |  \\/  |`}</span>
+        <span className="block text-muted-foreground">{`| |_| | | |_) |  _/  / /| |\\/| |`}</span>
+        <span className="block mb-4 text-muted-foreground">{` \\___/|_|____/|_|   /_/ |_|  |_|`}</span>
         {BOOT_LINES.slice(0, lineIndex).map((line, index) => (
           <span
             key={line}
             className={cn("block", index === lineIndex - 1 && "text-foreground")}
           >
-            <span className="text-chart-2">{">"}</span> {line}
+            <span className="text-command">{">"}</span> {line}
           </span>
         ))}
       </pre>

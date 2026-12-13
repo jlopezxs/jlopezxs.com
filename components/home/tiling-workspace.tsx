@@ -8,6 +8,7 @@ import { TileWindow } from "@/components/home/tile-window"
 import { useFocusTrap } from "@/components/home/use-focus-trap"
 import type { ExperienceRole } from "@/lib/experience"
 import { formatRoleRange } from "@/lib/experience"
+import { TerminalCmd } from "@/components/os/terminal-cmd"
 import { site } from "@/lib/site"
 import { useReducedMotion } from "@/hooks/use-sync-media"
 import { cn } from "@/lib/utils"
@@ -124,11 +125,8 @@ export const TilingWorkspace = React.forwardRef<
           className="mt-6 border-t border-border pt-4"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="experience-heading"
-              className="font-mono text-sm text-chart-2"
-            >
-              <span className="text-muted-foreground">$</span> ls ./experience
+            <h2 id="experience-heading">
+              <TerminalCmd command="ls ./experience" />
             </h2>
             <p className="text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
               {`// click to tile-open`}
@@ -144,8 +142,8 @@ export const TilingWorkspace = React.forwardRef<
                     type="button"
                     className={cn(
                       "grid w-full gap-1 px-3 py-2.5 text-left font-mono text-[13px] transition-colors duration-100",
-                      "hover:bg-chart-2/10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chart-2",
-                      isOpen && "bg-chart-2/10",
+                      "hover:bg-muted focus-visible:outline focus-visible:outline-1 focus-visible:outline-foreground",
+                      isOpen && "bg-muted",
                     )}
                     aria-expanded={isOpen}
                     aria-controls={isOpen ? "experience-detail-tile" : undefined}
@@ -153,7 +151,7 @@ export const TilingWorkspace = React.forwardRef<
                       openFromList(role.id, event.currentTarget)
                     }
                   >
-                    <span className="text-chart-2">{role.filename}</span>
+                    <span className="text-foreground">{role.filename}</span>
                     <span className="text-[12px] text-muted-foreground">
                       {role.title} · {formatRoleRange(role)}
                     </span>
@@ -166,7 +164,7 @@ export const TilingWorkspace = React.forwardRef<
           <p className="mt-4 text-[13px]">
             <Link
               href="/blog"
-              className="text-chart-2 underline-offset-4 hover:underline"
+              className="cmd-link"
             >
               ./blog
             </Link>
@@ -202,8 +200,8 @@ export const TilingWorkspace = React.forwardRef<
 function IntroPanel() {
   return (
   <section aria-labelledby="whoami-heading">
-    <h1 id="whoami-heading" className="font-mono text-sm text-chart-2">
-      <span className="text-muted-foreground">$</span> whoami
+    <h1 id="whoami-heading">
+      <TerminalCmd command="whoami" />
     </h1>
     <p className="mt-3 text-pretty font-mono text-sm font-semibold italic tracking-tight md:text-[15px]">
       {site.headline}

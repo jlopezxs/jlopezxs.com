@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 
@@ -16,19 +15,26 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command"
-import type { ExperienceRole } from "@/lib/experience"
+import type { PostMeta } from "@/lib/blog"
 
-type HomeCommandMenuProps = {
-  roles: ExperienceRole[]
-  openRole: (id: string) => void
-  scrollToExperience: () => void
+export type OsCommandExperience = {
+  id: string
+  filename: string
 }
 
-export function HomeCommandMenu({
-  roles,
-  openRole,
-  scrollToExperience,
-}: HomeCommandMenuProps) {
+type OsCommandMenuProps = {
+  posts?: PostMeta[]
+  experience?: OsCommandExperience[]
+  onOpenExperience?: (id: string) => void
+  onScrollExperience?: () => void
+}
+
+export function OsCommandMenu({
+  posts = [],
+  experience = [],
+  onOpenExperience,
+  onScrollExperience,
+}: OsCommandMenuProps) {
   const [open, setOpen] = React.useState(false)
   const router = useRouter()
   const { setTheme, resolvedTheme } = useTheme()
@@ -54,7 +60,7 @@ export function HomeCommandMenu({
       open={open}
       onOpenChange={setOpen}
       title="Command console"
-      description="Navigate the home shell"
+      description="Navigate the site shell"
     >
       <Command>
         <CommandInput placeholder="type a command (try: help)" />
@@ -67,21 +73,44 @@ export function HomeCommandMenu({
             <CommandItem onSelect={() => run(() => router.push("/blog"))}>
               open /blog
             </CommandItem>
-            <CommandItem onSelect={() => run(scrollToExperience)}>
-              ls ./experience
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="experience">
-            {roles.map((role) => (
-              <CommandItem
-                key={role.id}
-                onSelect={() => run(() => openRole(role.id))}
-              >
-                open {role.filename}
+            {onScrollExperience ? (
+              <CommandItem onSelect={() => run(onScrollExperience)}>
+                ls ./experience
               </CommandItem>
-            ))}
+            ) : null}
           </CommandGroup>
+          {posts.length > 0 ? (
+            <>
+              <CommandSeparator />
+              <CommandGroup heading="writing">
+                {posts.map((post) => (
+                  <CommandItem
+                    key={post.slug}
+                    onSelect={() =>
+                      run(() => router.push(`/blog/${post.slug}`))
+                    }
+                  >
+                    cat ~/blog/{post.slug}.mdx
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </>
+          ) : null}
+          {experience.length > 0 && onOpenExperience ? (
+            <>
+              <CommandSeparator />
+              <CommandGroup heading="experience">
+                {experience.map((role) => (
+                  <CommandItem
+                    key={role.id}
+                    onSelect={() => run(() => onOpenExperience(role.id))}
+                  >
+                    open {role.filename}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </>
+          ) : null}
           <CommandSeparator />
           <CommandGroup heading="system">
             <CommandItem
@@ -96,7 +125,7 @@ export function HomeCommandMenu({
             <CommandItem
               onSelect={() =>
                 run(() => {
-                  // noop — surfaces hints in the palette footer
+                  // surfaces help in footer hint
                 })
               }
             >
@@ -106,12 +135,9 @@ export function HomeCommandMenu({
           </CommandGroup>
         </CommandList>
         <p className="border-t border-border px-3 py-2 font-mono text-[10px] text-muted-foreground">
-          help: ls experience · open &lt;file&gt; · Cmd/Ctrl+K · Esc closes a tile
+          help: open paths · cat posts · Cmd/Ctrl+K
         </p>
       </Command>
-      <Link href="/blog" className="sr-only">
-        Blog
-      </Link>
     </CommandDialog>
   )
 }

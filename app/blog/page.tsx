@@ -1,10 +1,10 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 
-import { ShaderBackdrop } from "@/components/shader/shader-backdrop"
-import { getAllPosts } from "@/lib/blog"
+import { TileWindow } from "@/components/home/tile-window"
+import { TerminalCmd } from "@/components/os/terminal-cmd"
+import { getAllPosts, getReadingMinutesForSlug } from "@/lib/blog"
 import { site } from "@/lib/site"
-import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -17,9 +17,9 @@ type BlogPageProps = {
 
 function formatPostDate(date: string) {
   return new Intl.DateTimeFormat("en", {
-    month: "long",
-    day: "numeric",
     year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).format(new Date(date))
 }
 
@@ -31,74 +31,83 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
   )
 
   return (
-    <div className="relative">
-      <ShaderBackdrop className="opacity-80" />
-      <div className="relative mx-auto w-full max-w-3xl px-6 py-14 md:px-10 md:py-20">
-        <header className="border-b border-border/60 pb-10">
-          <p className="text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            Writing
+    <TileWindow title="~/blog" focused bodyScrollable={false}>
+      <header>
+        <h1>
+          <TerminalCmd command="ls ./posts" />
+        </h1>
+        <p className="mt-3 max-w-2xl font-sans text-[15px] leading-relaxed text-muted-foreground">
+          Essays on AI, agents, MCP, product, sustainability, and building
+          startups.
+        </p>
+        {tagFilter ? (
+          <p className="mt-2 font-mono text-[12px] text-muted-foreground">
+            filter:{" "}
+            <span className="text-command">{tagFilter}</span>{" "}
+            <Link href="/blog" className="cmd-link">
+              clear
+            </Link>
           </p>
-          <h1 className="mt-4 text-4xl font-medium tracking-tight md:text-5xl">
-            Blog
-          </h1>
-          <p className="mt-5 max-w-2xl text-pretty text-base leading-8 text-muted-foreground">
-            Essays on AI, agents, MCP, product, sustainability, and building
-            startups.
-          </p>
-        </header>
+        ) : null}
+      </header>
 
-        <ul className="mt-14 space-y-10">
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <article
-                className={cn(
-                  "group rounded-none border border-transparent p-5 transition-colors",
-                  "hover:border-border/80 hover:bg-background/40 hover:backdrop-blur-md",
-                  "dark:hover:bg-background/20",
-                )}
+      <div className="mt-6 border border-border font-mono text-[13px]">
+        <div className="grid grid-cols-[5.5rem_1fr_auto] gap-2 border-b border-border bg-muted/40 px-3 py-1.5 text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
+          <span>date</span>
+          <span>name</span>
+          <span className="text-right">read</span>
+        </div>
+        <ul role="list">
+          {posts.map((post) => {
+            const minutes = getReadingMinutesForSlug(post.slug)
+            return (
+              <li
+                key={post.slug}
+                className="grid grid-cols-[5.5rem_1fr_auto] gap-2 border-b border-border px-3 py-2.5 transition-colors last:border-b-0 hover:bg-muted"
               >
-                <p className="text-sm text-muted-foreground">
-                  <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-                  {post.draft ? (
-                    <span className="ml-3 text-xs tracking-wide uppercase">
-                      Draft
-                    </span>
-                  ) : null}
-                </p>
-                <h2 className="mt-3 text-2xl font-medium tracking-tight">
+                <time
+                  dateTime={post.date}
+                  className="text-muted-foreground tabular-nums"
+                >
+                  {formatPostDate(post.date)}
+                </time>
+                <div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="transition-colors group-hover:text-foreground"
+                    className="cmd-link decoration-border"
                   >
-                    {post.title}
+                    {post.slug}.mdx
                   </Link>
-                </h2>
-                <p className="mt-3 text-pretty text-base leading-8 text-muted-foreground">
-                  {post.description}
-                </p>
-                {post.tags.length > 0 ? (
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {post.tags.map((tag) => (
-                      <li key={tag}>
+                  <p className="mt-0.5 font-sans text-[12px] leading-snug text-muted-foreground">
+                    {post.title}
+                    {post.draft ? " · draft" : null}
+                  </p>
+                  {post.tags.length > 0 ? (
+                    <p className="mt-1 text-[11px]">
+                      {post.tags.map((tag) => (
                         <Link
+                          key={tag}
                           href={`/blog?tag=${encodeURIComponent(tag)}`}
-                          className="text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
+                          className="cmd-link mr-2 decoration-border"
                         >
-                          {tag}
+                          #{tag}
                         </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </article>
-            </li>
-          ))}
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
+                <span className="text-right text-muted-foreground tabular-nums">
+                  {minutes}m
+                </span>
+              </li>
+            )
+          })}
         </ul>
-
-        {posts.length === 0 ? (
-          <p className="mt-14 text-muted-foreground">No posts yet.</p>
-        ) : null}
       </div>
-    </div>
+
+      {posts.length === 0 ? (
+        <p className="mt-6 text-muted-foreground">No posts yet.</p>
+      ) : null}
+    </TileWindow>
   )
 }
