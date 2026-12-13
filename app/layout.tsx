@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 
 import "./globals.css"
 import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeaderClient } from "@/components/site-header-client"
 import { ThemeProvider } from "@/components/theme-provider"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -55,7 +55,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-svh flex-col">
         <ThemeProvider storageKey="jlopezxs-theme">
-          <SiteHeader />
+          <SiteHeaderClient />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </ThemeProvider>

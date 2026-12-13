@@ -1,0 +1,77 @@
+{
+  "manglai-oct-2023": {
+    "summary": "Co-Founder & Engineering Lead at Manglai — AI-powered environmental platform.",
+    "placeholders": [
+      {
+        "id": "highlights",
+        "label": "highlights",
+        "hint": "Add LinkedIn highlights or bullet points for Manglai in content/experience/details.json."
+      },
+      {
+        "id": "stack",
+        "label": "stack",
+        "hint": "Optional technologies and scope for Manglai."
+      }
+    ]
+  },
+  "colvin-nov-2019": {
+    "summary": null,
+    "placeholders": [
+      {
+        "id": "summary",
+        "label": "role summary",
+        "hint": "Paste the LinkedIn description for Colvin (Senior Software Engineer) here."
+      },
+      {
+        "id": "highlights",
+        "label": "highlights",
+        "hint": "Key contributions at Colvin."
+      }
+    ]
+  },
+  "softonic-mar-2016": {
+    "summary": null,
+    "placeholders": [
+      {
+        "id": "summary",
+        "label": "role summary",
+        "hint": "Paste the LinkedIn description for Softonic (Senior Software Engineer) here."
+      },
+      {
+        "id": "highlights",
+        "label": "highlights",
+        "hint": "Key contributions at Softonic (senior role)."
+      }
+    ]
+  },
+  "softonic-oct-2015": {
+    "summary": null,
+    "placeholders": [
+      {
+        "id": "summary",
+        "label": "role summary",
+        "hint": "Paste the LinkedIn description for Softonic (Frontend Engineer) here."
+      },
+      {
+        "id": "highlights",
+        "label": "highlights",
+        "hint": "Key contributions at Softonic (frontend role)."
+      }
+    ]
+  },
+  "privalia-apr-2015": {
+    "summary": null,
+    "placeholders": [
+      {
+        "id": "summary",
+        "label": "role summary",
+        "hint": "Paste the LinkedIn description for Privalia here."
+      },
+      {
+        "id": "highlights",
+        "label": "highlights",
+        "hint": "Key contributions at Privalia."
+      }
+    ]
+  }
+}
