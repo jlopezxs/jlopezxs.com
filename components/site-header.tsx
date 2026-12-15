@@ -21,7 +21,7 @@ export function SiteHeader({
         href="/"
         className={cn(
           "font-medium tracking-tight transition-opacity hover:opacity-70",
-          variant === "terminal" ? "text-chart-2" : "text-sm",
+          variant === "terminal" ? "text-sm text-foreground" : "text-sm",
         )}
       >
         {site.shortName}
@@ -32,7 +32,7 @@ export function SiteHeader({
           className={cn(
             "text-muted-foreground transition-colors hover:text-foreground",
             variant === "terminal"
-              ? "text-[11px] hover:text-chart-2"
+              ? "text-[11px] hover:text-foreground"
               : "text-sm",
           )}
         >

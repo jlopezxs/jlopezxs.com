@@ -20,7 +20,7 @@ export function ExperienceDetailPane({ role }: { role: ExperienceRole }) {
           </div>
           <div className="grid grid-cols-[5.5rem_1fr] gap-x-2">
             <dt className="text-muted-foreground">company</dt>
-            <dd className="text-chart-2">{role.company}</dd>
+            <dd>{role.company}</dd>
           </div>
           <div className="grid grid-cols-[5.5rem_1fr] gap-x-2">
             <dt className="text-muted-foreground">dates</dt>
@@ -62,7 +62,7 @@ export function ExperienceDetailPane({ role }: { role: ExperienceRole }) {
             {`// ${block.label}`}
           </p>
           <p className="mt-2 border border-dashed border-border bg-muted/20 px-3 py-2 text-[12px] text-muted-foreground">
-            <span className="text-chart-2">[placeholder]</span> {block.hint}
+            <span className="text-command">[placeholder]</span> {block.hint}
           </p>
         </section>
       ))}

@@ -69,6 +69,19 @@ export function getPostBySlug(slug: string): Post | null {
   }
 }
 
+export function estimateReadingMinutes(content: string) {
+  const words = content.trim().split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / 200))
+}
+
+export function getReadingMinutesForSlug(slug: string) {
+  const post = getPostBySlug(slug)
+  if (!post) {
+    return 0
+  }
+  return estimateReadingMinutes(post.content)
+}
+
 export function getAllPosts(): PostMeta[] {
   return getPostSlugs()
     .map((slug) => getPostBySlug(slug))

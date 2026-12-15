@@ -7,6 +7,12 @@ import { SiteHeader } from "@/components/site-header"
 export function SiteHeaderClient() {
   const pathname = usePathname()
   return (
-    <SiteHeader variant={pathname === "/" ? "terminal" : "default"} />
+    <SiteHeader
+      variant={
+        pathname === "/" || pathname.startsWith("/blog")
+          ? "terminal"
+          : "default"
+      }
+    />
   )
 }

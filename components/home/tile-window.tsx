@@ -116,7 +116,7 @@ export function TileWindow({
       aria-labelledby={ariaLabelledby ?? titleId}
       className={cn(
         "flex min-h-0 min-w-0 flex-col border bg-card/80 backdrop-blur-sm",
-        focused ? "border-chart-2" : "border-border",
+        focused ? "border-command" : "border-border",
         !dragging && !reducedMotion && "transition-[border-color,transform,opacity] duration-200 ease-out",
         className,
       )}
@@ -133,7 +133,7 @@ export function TileWindow({
         onPointerUp={onTitlePointerUp}
         onPointerCancel={onTitlePointerUp}
       >
-        <span className="min-w-0 flex-1 truncate font-mono text-[11px] tracking-wide text-chart-2 uppercase">
+        <span className="min-w-0 flex-1 truncate font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
           {title}
         </span>
         {onClose ? (
@@ -143,7 +143,7 @@ export function TileWindow({
           >
             <button
               type="button"
-              className="inline-flex size-5 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-chart-2 hover:text-chart-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chart-2"
+              className="inline-flex size-5 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-command hover:text-foreground focus-visible:outline focus-visible:outline-1 focus-visible:outline-command"
               aria-label={`Close ${title}`}
               onClick={handleClose}
             >
